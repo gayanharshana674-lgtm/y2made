@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Downloader</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #101322;
+  color: white;
+}
+
+.container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #1c2235;
+  border-radius: 18px;
+  text-align: center;
+}
+
+h1 {
+  color: #a78bfa;
+}
+
+.subtitle {
+  color: #aaa;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.platform {
+  padding: 15px;
+  background: #292f45;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #7655ed;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#status {
+  margin-top: 20px;
+  color: #c4b5fd;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Media Downloader</h1>
+
+<p class="subtitle">
+Video & Audio Media Center
+</p>
+
+<div class="platforms">
+  <div class="platform">▶ YouTube</div>
+  <div class="platform">f Facebook</div>
+  <div class="platform">◎ Instagram</div>
+  <div class="platform">♪ TikTok</div>
+</div>
+
+<input
+  type="url"
+  id="videoUrl"
+  placeholder="Paste video URL here"
+>
+
+<select id="format">
+  <option value="video">Video</option>
+  <option value="mp3">MP3 Audio</option>
+</select>
+
+<button onclick="checkLink()">
+Continue
+</button>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+function checkLink() {
+
+  const url = document
+    .getElementById("videoUrl")
+    .value.trim();
+
+  const format = document
+    .getElementById("format")
+    .value;
+
+  const status = document
+    .getElementById("status");
+
+  if (!url) {
+    status.innerText = "Please enter a video URL.";
+    return;
+  }
+
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.protocol !== "https:") {
+      throw new Error("HTTPS links only");
+    }
+
+    const host = parsed.hostname.toLowerCase();
+
+    const platforms = [
+      "youtube.com",
+      "youtu.be",
+      "facebook.com",
+      "fb.watch",
+      "instagram.com",
+      "tiktok.com"
+    ];
+
+    const valid = platforms.some(
+      domain =>
+        host === domain ||
+        host.endsWith("." + domain)
+    );
+
+    if (!valid) {
+      status.innerText =
+        "This platform is not supported.";
+      return;
+    }
+
+    status.innerText =
+      "Link recognized! Selected format: " +
+      format.toUpperCase() +
+      ". Use the platform's official download or export option for content you own or have permission to use. This demo does not download files yet.";
+
+  } catch (error) {
+    status.innerText = "Please enter a valid HTTPS URL.";
+  }
+}
+</script>
+
+</body>
+</html>
